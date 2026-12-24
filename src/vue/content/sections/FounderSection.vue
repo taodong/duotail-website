@@ -1,7 +1,7 @@
 <template>
     <PageSection variant="primary"
                  :id="props.id">
-        <PageSectionHeader title="Who is *behind* Duotail"
+        <PageSectionHeader title="Who is behind Duotail"
                            subtitle="Built by a dad, for the next generation"/>
 
         <PageSectionContent>
@@ -27,7 +27,7 @@
                               :url="link.url">
                             <XLButton :label="link.label"
                                       :icon="link.icon"
-                                      :class="index > 0 ? 'btn-light' : ''"/>
+                                      :class="index > 0 ? 'btn-outline-dark' : ''"/>
                         </Link>
                     </div>
                 </div>
@@ -55,11 +55,10 @@ const props = defineProps({
 div.duotail-founder-card {
     max-width: 820px;
     margin: 0 auto;
-    padding: 2rem;
-    border-radius: 24px;
-    background: lighten($primary, 45%);
-    border: 1px solid rgba($dark, 0.08);
-    box-shadow: 0 18px 40px rgba($dark, 0.08);
+    padding: 2.25rem;
+    border-radius: $surface-radius;
+    background-color: $white;
+    border: 1px solid $surface-border;
 
     @include media-breakpoint-down(md) {
         padding: 1.25rem;
@@ -77,8 +76,7 @@ div.duotail-founder-email {
     gap: 0.85rem;
     margin: 1.5rem 0;
     padding: 1rem 1.25rem;
-    border-left: 4px solid $primary;
-    border-radius: 12px;
+    border-radius: $control-radius;
     background-color: rgba($primary, 0.08);
     color: $light-7;
 
@@ -86,6 +84,11 @@ div.duotail-founder-email {
         color: $primary;
         font-size: 1.25rem;
         margin-top: 0.15rem;
+    }
+
+    > div {
+        min-width: 0;
+        overflow-wrap: anywhere;
     }
 
     p.duotail-founder-email-title {
@@ -97,7 +100,6 @@ div.duotail-founder-email {
 div.duotail-founder-links {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 1rem;
+    gap: 0.75rem;
 }
 </style>

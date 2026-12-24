@@ -4,10 +4,11 @@
             <div class="duotail-system-feature-card-heading">
                 <span class="duotail-system-feature-card-icon"
                       aria-hidden="true">
-                    <i :class="props.icon"/>
+                    <template v-if="props.badge">{{ props.badge }}</template>
+                    <i v-else :class="props.icon"/>
                 </span>
 
-                <h4 class="duotail-system-feature-card-title mb-0"
+                <h3 class="duotail-system-feature-card-title mb-0"
                     v-html="parsedTitle"/>
             </div>
 
@@ -26,6 +27,8 @@ const utils = useUtils()
 const props = defineProps({
     title: String,
     icon: String,
+    /** Short text shown in place of the icon, such as a step number **/
+    badge: String,
     detail: String
 })
 
@@ -42,79 +45,44 @@ const parsedDetail = computed(() => {
 @import "/src/scss/_theming.scss";
 
 article.duotail-system-feature-card {
-    @include generate-dynamic-styles-with-hash((
-        xxxl: (padding: 1.6rem),
-        lg:   (padding: 1.35rem),
-        md:   (padding: 1.25rem),
-        sm:   (padding: 1.1rem),
-    ));
+    padding: 1.75rem;
+    border: 1px solid $surface-border;
+    border-radius: $surface-radius;
+    background-color: $white;
 
-    position: relative;
-    display: flex;
-    min-height: 100%;
-    border-radius: 24px;
-    border: 1px solid rgba($dark, 0.08);
-    background: lighten($primary, 45%);
-    box-shadow: 0 18px 40px rgba($dark, 0.08);
-    overflow: hidden;
-}
-
-article.duotail-system-feature-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: $primary;
-}
-
-div.duotail-system-feature-card-body {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    width: 100%;
+    @include media-breakpoint-down(md) {
+        padding: 1.35rem;
+    }
 }
 
 div.duotail-system-feature-card-heading {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 0.85rem;
+    margin-bottom: 1rem;
 }
 
 span.duotail-system-feature-card-icon {
     flex: 0 0 auto;
-    width: 3rem;
-    height: 3rem;
-    border-radius: 1rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: $control-radius;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     background-color: rgba($primary, 0.12);
-    color: $primary;
-    box-shadow: inset 0 0 0 1px rgba($primary, 0.08);
-
-    i {
-        font-size: 1.15rem;
-    }
+    color: $primary-text;
+    font-weight: 700;
 }
 
-h4.duotail-system-feature-card-title {
-    line-height: 1.25;
-    color: $headings-color;
+h3.duotail-system-feature-card-title {
+    font-size: 1.2rem;
+    line-height: 1.3;
 }
 
 p.duotail-system-feature-card-detail {
-    color: rgba($dark, 0.76);
-    line-height: 1.7;
-}
-
-@include media-breakpoint-down(sm) {
-    span.duotail-system-feature-card-icon {
-        width: 2.75rem;
-        height: 2.75rem;
-    }
+    color: $light-7;
+    line-height: 1.65;
+    overflow-wrap: break-word;
 }
 </style>

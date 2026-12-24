@@ -1,10 +1,15 @@
 {
+    "note": "Prices shown are for subscribing on the web. Prices in our iPhone and Android apps are different.",
     "prices": [
         {
             "title": "Free",
             "description": "Your first inbox, on us. Hand out purpose addresses instead of your real one, and reply to anyone who writes to you without revealing who you are.",
-            "image": "images/prices/free.svg",
-            "demo": "images/prices/free-groups.svg",
+            "visual": {
+                "caption": "1 alias inbox",
+                "tiles": [
+                    { "type": "alias", "icon": "fa-solid fa-at", "count": 1 }
+                ]
+            },
             "price": "<span class='fs-1'>Free</span>",
             "features": [
                 "<b>Alias Inboxes:</b>*1*",
@@ -23,8 +28,14 @@
         {
             "title": "Basic",
             "description": "A verified identity inbox people can trust, plus room for everything else. Emails you didn't allow aren't lost. They wait safely until you decide to let them in.",
-            "image": "images/prices/basic.svg",
-            "demo": "images/prices/basic-groups.svg",
+            "highlight": true,
+            "visual": {
+                "caption": "1 identity + 3 alias inboxes",
+                "tiles": [
+                    { "type": "identity", "icon": "fa-solid fa-id-badge", "count": 1 },
+                    { "type": "alias", "icon": "fa-solid fa-at", "count": 3 }
+                ]
+            },
             "price": "<span class='fs-1'>$10</span><span class='fs-3'>/mo</span>",
             "features": [
                 "<b>Identity Inboxes:</b>*1*",
@@ -36,7 +47,7 @@
             ],
             "button": {
                 "type": "url",
-                "text": "Upgrade",
+                "text": "Upgrade in your account",
                 "link": "https://my.duotail.com",
                 "notice": ""
             }
@@ -44,7 +55,14 @@
         {
             "title": "Add-ons",
             "description": "Coming next. Extend your address as your needs grow.",
-            "image": "images/prices/org.svg",
+            "visual": {
+                "caption": "Coming soon",
+                "tiles": [
+                    { "type": "addon", "icon": "fa-solid fa-robot", "count": 1 },
+                    { "type": "addon", "icon": "fa-solid fa-paper-plane", "count": 1 },
+                    { "type": "addon", "icon": "fa-solid fa-building-circle-check", "count": 1 }
+                ]
+            },
             "price": "<span class='fs-1'>+$10</span><span class='fs-3'>/mo</span><br><span class='fs-6'>per add-on, coming soon</span>",
             "features": [
                 "<b>AI-Agent Access (MCP):</b>*Coming soon*",

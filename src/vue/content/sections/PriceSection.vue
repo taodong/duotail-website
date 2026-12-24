@@ -3,45 +3,28 @@
     <PageSection variant="primary"
                  :id="props.id">
         <!-- Title -->
-        <PageSectionHeader title="*Price* Plans"
+        <PageSectionHeader title="Price plans"
                            subtitle="Tailored for your needs"/>
 
         <!-- Content -->
         <PageSectionContent>
-            <article class="duotail-testimonials">
-                <!-- Swiper -->
-                <swiper
-                    class="duotail-testimonials-swiper px-1"
-                    :slidesPerView="3"
-                    :spaceBetween="20"
-                    :pagination="{clickable: true}"
-                    :modules="[Pagination]"
-                    :grab-cursor="true"
-                    :prevent-clicks-propagation="true"
-                    :breakpoints = "{
-                        0:    {slidesPerView: 1},
-                        768:  {slidesPerView: 2},
-                        1200: {slidesPerView: 3}
-                    }">
+            <div class="duotail-price-grid">
+                <PriceItem v-for="price in prices"
+                           :key="price.title"
+                           :title="price.title"
+                           :description="price.description"
+                           :visual="price.visual"
+                           :highlight="price.highlight"
+                           :features="price.features"
+                           :price="price.price"
+                           :buttonUrl="price.button.link"
+                           :buttonText="price.button.text"
+                           :buttonType="price.button.type"
+                           :buttonNotice="price.button.notice"
+                           @notify="onNotify"/>
+            </div>
 
-                    <swiper-slide v-for="(price, index) in prices"
-                                  :key="index">
-                        <PriceItem
-                            :title="price.title"
-                            :description="price.description"
-                            :image="price.image"
-                            :demo="price.demo"
-                            :features="price.features"
-                            :price="price.price"
-                            :buttonUrl="price.button.link"
-                            :buttonText="price.button.text"
-                            :buttonType="price.button.type"
-                            :buttonNotice="price.button.notice"
-                            @notify="onNotify"/>
-                    </swiper-slide>
-
-                </swiper>
-            </article>
+            <p class="duotail-price-note">{{ pricesData.note }}</p>
         </PageSectionContent>
 
         <!-- Notification Modal (single instance) -->
@@ -54,10 +37,6 @@ import PageSection from "/src/vue/components/layout/PageSection.vue"
 import PageSectionHeader from "/src/vue/components/layout/PageSectionHeader.vue"
 import PageSectionContent from "/src/vue/components/layout/PageSectionContent.vue"
 import PriceItem from "/src/vue/components/articles/items/PriceItem.vue"
-import { Swiper, SwiperSlide } from 'swiper/vue'
-import 'swiper/css'
-import 'swiper/css/pagination'
-import { Pagination } from 'swiper/modules'
 import pricesData from "/src/data/price.json"
 import { ref } from 'vue'
 import NotificationPopup from "/src/vue/components/widgets/NotificationPopup.vue"
@@ -80,12 +59,25 @@ const onNotify = (payload) => {
 <style lang="scss" scoped>
 @import "/src/scss/_theming.scss";
 
-.swiper {
-    height: 100%;
+// Each card spans the same six rows, so prices, lists and buttons line up across cards
+div.duotail-price-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto) 1fr auto;
+    column-gap: 1.5rem;
 
-    .swiper-slide {
-        margin-bottom: 40px;
-        height: auto!important;
+    @include media-breakpoint-down(lg) {
+        grid-template-columns: minmax(0, 560px);
+        grid-template-rows: none;
+        justify-content: center;
+        row-gap: 1.5rem;
     }
+}
+
+p.duotail-price-note {
+    margin: 1.5rem 0 0;
+    text-align: center;
+    text-wrap: balance;
+    color: $light-7;
 }
 </style>

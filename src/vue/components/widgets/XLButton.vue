@@ -2,7 +2,10 @@
     <button class="btn btn-xl"
             :type="props.type || 'button'"
             :class="[defaultVariantClass, props.class]">
-        <i class="me-2" :class="props.icon"/>
+        <i v-if="props.icon"
+           class="me-2"
+           :class="props.icon"
+           aria-hidden="true"/>
         <span v-html="props.label"/>
     </button>
 </template>
@@ -20,7 +23,7 @@ const props = defineProps({
 // Bootstrap variant classes to check
 const variantClasses = [
   'btn-primary', 'btn-secondary', 'btn-success', 'btn-danger', 'btn-warning',
-  'btn-info', 'btn-light', 'btn-dark', 'btn-link'
+  'btn-info', 'btn-light', 'btn-dark', 'btn-link', 'btn-outline-dark', 'btn-outline-light'
 ]
 
 // Normalize props.class to a list of class tokens
@@ -40,15 +43,9 @@ const defaultVariantClass = computed(() => (hasVariant.value ? null : 'btn-prima
 @import "/src/scss/_theming.scss";
 
 button.btn-xl {
-    @include generate-dynamic-styles-with-hash((
-        xxxl: (padding: 1.125rem 2.3rem, font-size: 1.125rem),
-        xxl:  (padding: 1rem 2rem, font-size: 1rem),
-        lg:   (padding: 1rem 1.5rem, font-size: 0.9rem)
-    ));
-
-    border-radius: 4rem;
-    font-weight: 400;
-    font-family: $headings-font-family;
-    text-transform: uppercase;
+    padding: 0.75rem 1.5rem;
+    border-radius: $control-radius;
+    font-size: 1rem;
+    font-weight: 600;
 }
 </style>

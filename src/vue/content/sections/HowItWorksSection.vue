@@ -1,7 +1,7 @@
 <template>
     <PageSection variant="primary"
                  :id="props.id">
-        <PageSectionHeader title="Three steps. *No new mailbox.*"
+        <PageSectionHeader title="Three steps. No new mailbox."
                            subtitle="Set up in minutes and keep the email app you already love"/>
 
         <PageSectionContent>
@@ -12,6 +12,7 @@
                          class="col">
                         <ItemSystemFeature :title="step.title"
                                            :icon="step.icon"
+                                           :badge="step.badge"
                                            :detail="step.detail"/>
                     </div>
                 </div>
@@ -41,7 +42,11 @@ const props = defineProps({
     id: String
 })
 
-const steps = howItWorksData.steps ?? []
+// "1. Get your inbox" becomes the badge "1" and the title "Get your inbox"
+const steps = (howItWorksData.steps ?? []).map(step => {
+    const [, badge, title] = step.title.match(/^(\d+)\.\s*(.+)$/) ?? [null, undefined, step.title]
+    return {...step, badge, title}
+})
 const callout = howItWorksData.callout
 </script>
 
@@ -52,13 +57,12 @@ div.duotail-how-it-works-callout {
     display: flex;
     align-items: flex-start;
     gap: 1rem;
-    max-width: 900px;
-    margin: 2rem auto 0;
-    padding: 1.25rem 1.5rem;
-    border-left: 4px solid $primary;
-    border-radius: 16px;
-    background-color: $background-color;
-    box-shadow: 0 18px 40px rgba($dark, 0.08);
+    max-width: 860px;
+    margin: 1.5rem auto 0;
+    padding: 1.5rem 1.75rem;
+    border: 1px solid $surface-border;
+    border-radius: $surface-radius;
+    background-color: $white;
     color: $light-7;
 
     i {
@@ -71,5 +75,13 @@ div.duotail-how-it-works-callout {
 p.duotail-how-it-works-callout-title {
     font-weight: 700;
     color: $dark;
+}
+
+div.duotail-how-it-works-callout p {
+    line-height: 1.65;
+
+    &:not(.duotail-how-it-works-callout-title) {
+        color: $light-7;
+    }
 }
 </style>

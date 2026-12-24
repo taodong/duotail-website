@@ -1,27 +1,27 @@
 {
   "features": [
     {
-      "title": "Strangers Stay Out",
+      "title": "Strangers stay out",
       "detail": "Your main address works like \"don't email me, I'll email you\". Only your contacts get in. Post it on a website or a business card, and strangers are still turned away before they reach your inbox. Most spam and scam emails never arrive. <br><br>Each purpose address keeps its own list of allowed senders. If one ever leaks, switch it off or delete it, and every other address keeps working as before.",
       "icon": "fa-solid fa-door-closed"
     },
     {
-      "title": "Know Who Is Writing, and Why",
+      "title": "Know who is writing, and why",
       "detail": "No random strings to forget. Name each address after its purpose, like <b>a_happy.rhino_shopping@</b>, and every email tells you who sent it and why. Use <b>Permission Enforced</b> for shopping and newsletters, and <b>Cold Reach Allowed</b> for a business card.",
       "icon": "fa-solid fa-tags"
     },
     {
-      "title": "Be Believed",
+      "title": "Be believed",
       "detail": "<b>a_harry.potter@</b> is an anonymous Harry Potter. <b>harry.potter@</b> is a verified one. With an identity inbox, your address itself shows people it's really you, in every inbox, with no login needed.",
       "icon": "fa-solid fa-id-badge"
     },
     {
-      "title": "Control From Every Email",
+      "title": "Control from every email",
       "detail": "Every forwarded email comes with a short summary: the real sender, plus warnings for tracking pixels, insecure links, or a \"business\" writing from free Gmail. Allow or stop a sender in one click. Forged senders never reach you.",
       "icon": "fa-solid fa-hand-pointer"
     },
     {
-      "title": "Your Mail, Your Key. Leave Any Time.",
+      "title": "Your mail, your key. Leave any time.",
       "detail": "Emails we keep for you are encrypted with secret words only you know. There is no master key, not even ours, and they are deleted after 30 days. Download your full configuration or delete your account whenever you like. <br> <a target='_blank' href='https://docs.duotail.com/privacy/data-encryption-protocol'>How we encrypt your mail</a> · <a target='_blank' href='https://docs.duotail.com/privacy#-exit-policy--sovereignty'>Our exit policy</a>",
       "icon": "fa-solid fa-key"
     }

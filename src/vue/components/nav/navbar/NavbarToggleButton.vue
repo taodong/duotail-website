@@ -1,9 +1,11 @@
 <template>
     <button class="duotail-navbar-toggle"
             :class="collapsed ? `closed` : `open`"
-            type="button">
+            type="button"
+            :aria-expanded="!collapsed"
+            :aria-label="collapsed ? 'Open menu' : 'Close menu'">
         <i :class="icon"
-           class="ms-1 me-1"/>
+           aria-hidden="true"/>
     </button>
 </template>
 
@@ -17,7 +19,7 @@ const props = defineProps({
 const icon = computed(() => {
     return props.collapsed ?
         `fas fa-bars` :
-        `fas fa-minimize`
+        `fas fa-xmark`
 })
 </script>
 
@@ -35,20 +37,17 @@ button.duotail-navbar-toggle {
     height: $button-size;
     background-color: $nav-background-color;
 
-    font-size: 0.75rem;
+    font-size: 1rem;
     font-family: $headings-font-family;
     font-weight: $font-weight-bold;
 
     border: 2px solid lighten($nav-background-color, 5%);
-    border-radius: 10px;
+    border-radius: $control-radius;
     color: $light-4;
 
     display: flex;
     align-items: center;
     justify-content: center;
-
-    outline: none !important;
-    box-shadow: none !important;
 
     @include media-breakpoint-up(lg) {
         display: none;

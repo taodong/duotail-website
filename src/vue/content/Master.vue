@@ -1,7 +1,7 @@
 <template>
     <!-- Navigation -->
-    <Navigation logo="images/logo/logo-small.png"
-                label="*DuoTail*"/>
+    <Navigation logo="/images/logo/logo-small.png"
+                label="Duotail"/>
 
     <!-- Content Display -->
     <router-view/>
@@ -10,45 +10,40 @@
     <Footer>
         <FooterBlock :darken="false"
                      :row="true">
-            <FooterColumn title="Credits"
-                          faIcon="fa-solid fa-award me-1 d-none d-md-inline"
+            <FooterColumn title="Product"
                           :lgSize="4"
-                          :description="[
-                              `<i class='fa-solid fa-champagne-glasses'></i> This website uses Ryan Balieiro's <a href='https://github.com/ryanbalieiro/vue-agency-landing-page-template/' target='_blank'>Foxy - Vue Agency Landing Page</a> template.`,
-                              `<i class='fa-solid fa-champagne-glasses'></i> Logo designed by <a href='https://www.artstation.com/massivewei' target='_blank'>Wei Chen</a>.`,
-                          ]"
-                          :links="[]"
-                          :displayLinksAsButtons="false"/>
+                          :links="productLinks"/>
 
-            <FooterColumn title="Company"
-                          faIcon="fa-solid fa-building me-2"
+            <FooterColumn title="Resources"
                           :lgSize="4"
-                          :description="[
-                              `Duotail, Inc.`,
-                              `<i class='fa-solid fa-location-dot'></i>&nbsp;700 El Camino Real Suite 120, #1535<br>Menlo Park, CA 94025, United States`
-                          ]"
-                          :links="[
-                              {href: '/terms-of-service', label: 'Terms of Service', faIcon: 'fa-solid fa-file-contract'}
-                          ]"
-                          :displayLinksAsButtons="false"/>
+                          :links="resourceLinks"/>
 
-            <FooterColumn title="Contact Us"
-                          faIcon="fa fa-fax me-2"
+            <FooterColumn title="Contact us"
                           :lgSize="4"
                           :description="[
                               `For any support or suggestions, reach out to us at:`,
-                              `<i class='fa-regular fa-envelope'></i> Support:&nbsp;<a href='mailto:support@duotail.com'>support@duotail.com</a>`,
-                              `<i class='fa-regular fa-envelope'></i> Suggestions:&nbsp;<a href='mailto:contact@duotail.com'>contact@duotail.com</a>`
-                          ]"
-                          :links="[]"
-                          :displayLinksAsButtons="false"/>
+                              `Support:&nbsp;<a href='mailto:support@duotail.com'>support@duotail.com</a>`,
+                              `Suggestions:&nbsp;<a href='mailto:contact@duotail.com'>contact@duotail.com</a>`
+                          ]"/>
         </FooterBlock>
 
         <FooterBlock :darken="true"
                      :row="false">
-            <FooterCopyright holder="Duotail, Inc."
-                             url="https://www.duotail.com"
-                             />
+            <div class="duotail-footer-legal">
+                <FooterCopyright holder="Duotail, Inc."
+                                 url="https://www.duotail.com"/>
+                <router-link to="/terms-of-service">Terms of Service</router-link>
+                <p class="duotail-footer-credits">
+                    Based on Ryan Balieiro's
+                    <a href="https://github.com/ryanbalieiro/vue-agency-landing-page-template/"
+                       target="_blank"
+                       rel="noopener">Foxy - Vue Agency Landing Page</a> template.
+                    Logo designed by
+                    <a href="https://www.artstation.com/massivewei"
+                       target="_blank"
+                       rel="noopener">Wei Chen</a>.
+                </p>
+            </div>
         </FooterBlock>
     </Footer>
 </template>
@@ -59,8 +54,31 @@ import Footer from "/src/vue/components/footer/Footer.vue"
 import FooterBlock from "/src/vue/components/footer/FooterBlock.vue"
 import FooterCopyright from "/src/vue/components/footer/FooterCopyright.vue"
 import FooterColumn from "/src/vue/components/footer/FooterColumn.vue"
+import navigation from "/src/data/navigation.json"
+
+const _entry = (id) => navigation.menu.find(entry => entry.id === id)
+
+const productLinks = [..._entry("product").children, _entry("pricing")]
+const resourceLinks = _entry("resources").children
 </script>
 
 <style lang="scss" scoped>
 @import "/src/scss/_theming.scss";
+
+div.duotail-footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+    font-size: 0.85rem;
+}
+
+p.duotail-footer-credits {
+    margin: 0 0 0 auto;
+    color: $light-5;
+
+    @include media-breakpoint-down(lg) {
+        margin-left: 0;
+    }
+}
 </style>

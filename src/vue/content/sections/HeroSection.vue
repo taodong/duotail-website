@@ -1,15 +1,16 @@
 <template>
     <!-- Heading Section -->
     <PageHeader :id="props.id"
-                title="*One email address. For life.*"
+                title="One email address.<br>For life."
                 subtitle="Hand out your address anywhere. Only the senders *you allow* reach your inbox.<br>Keep using Gmail, Outlook or any inbox you already have."
-                logo-url="images/logo/logo-128x128.png"
                 :show-button="true"
                 :buttons="[
-                    { label: 'Get Started Free', icon: 'fa-solid fa-arrow-right', url: 'https://my.duotail.com/register' },
-                    { label: 'How It Works', icon: 'fa-solid fa-book-open', url: 'https://docs.duotail.com/welcome' }
+                    { label: 'Get started free', icon: 'fa-solid fa-arrow-right', url: 'https://my.duotail.com/register' },
+                    { label: 'How it works', icon: 'fa-solid fa-book-open', url: 'https://docs.duotail.com/welcome' }
                 ]"
-                @click="_onHeaderClick"/>
+                @click="_onHeaderClick">
+        <HeroIllustration/>
+    </PageHeader>
 
     <NotificationPopup :notification="notification"
                        @close="_onPopupClose"/>
@@ -18,6 +19,7 @@
 <script setup>
 import { ref } from "vue"
 import PageHeader from "/src/vue/components/layout/PageHeader.vue"
+import HeroIllustration from "/src/vue/components/layout/HeroIllustration.vue"
 import NotificationPopup from "/src/vue/components/widgets/NotificationPopup.vue"
 
 const props = defineProps({

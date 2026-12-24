@@ -14,11 +14,9 @@
 
 <script setup>
 import SectionInfo from "/src/models/SectionInfo.js"
-import NavLink from "/src/models/NavLink.js"
 import {inject, onBeforeMount} from "vue"
 
 const currentPageSections = inject("currentPageSections")
-const currentPageNavLinks = inject("currentPageNavLinks")
 
 const props = defineProps({
     id: String,
@@ -27,18 +25,11 @@ const props = defineProps({
         type: Array,
         validator(value) { return value.every(item => item instanceof SectionInfo) },
         required: true
-    },
-    navLinks: {
-        type: Array,
-        validator(value) { return value.every(item => item instanceof NavLink) },
-        required: false,
-        default: () => []
     }
 })
 
 onBeforeMount(() => {
     currentPageSections.value = props.sections
-    currentPageNavLinks.value = props.navLinks || []
 })
 </script>
 

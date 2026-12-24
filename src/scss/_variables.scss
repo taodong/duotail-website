@@ -5,8 +5,9 @@ $fa-font-path:"@fortawesome/fontawesome-free/webfonts";
 $min-contrast-ratio: 1.5 !default;
 
 /** Typography **/
-$font-family-base: "Saira", sans-serif;
-$headings-font-family: "Patua One", sans-serif;
+$font-family-base: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+$headings-font-family: $font-family-base;
+$headings-font-weight: 700;
 
 /** Bootstrap Colors **/
 $primary: #f4623a;
@@ -15,11 +16,19 @@ $success: #038600;
 $light: #fcfcfc;
 $white: white;
 
+/** Darker shade of $primary, for small text on light backgrounds **/
+$primary-text: darken($primary, 18%);
+
 /** General **/
 $background-color: #fefefe;
 $nav-background-color: $dark;
 $footer-bg-color: $dark;
 $footer-bg-highlight-color: darken($dark, 1%);
+
+/** Surfaces **/
+$surface-border: rgba($dark, 0.12);
+$surface-radius: 12px;
+$control-radius: 8px;
 
 /** Dimensions **/
 $navbar-height: 71px;

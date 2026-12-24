@@ -1,65 +1,53 @@
 <template>
-    <div class="duotail-testimonial-item card h-100">
-        <!-- Header -->
-        <div class="card-header">
-            <ImageView :src="props.image"
-                       :alt="props.title"
-                       class="duotail-testimonial-thumbnail"/>
+    <article class="duotail-price-item"
+             :class="{'duotail-price-item-highlight': props.highlight}">
+        <h3 class="duotail-price-item-title"
+            v-html="parsedTitle"/>
 
-            <h4 class="duotail-testimonial-title ms-3 mt-2"
-                v-html="parsedTitle"/>
-        </div>
+        <p class="duotail-price-item-price"
+           v-html="parsedPrice"/>
 
-        <div class="card-body text-4">
-            <ImageView v-if="props.demo"
-                       :src="props.demo"
-                       :alt="`${props.title} demo preview`"
-                       class="duotail-price-demo"/>
+        <p class="duotail-price-item-description"
+           v-html="utils.parseCustomText(props.description)"/>
 
-            <p v-if="props.description" class="duotail-testimonial-description ms-3 mt-2 card-subtitle"
-               v-html="utils.parseCustomText(props.description)"/>
+        <PlanVisual v-if="props.visual"
+                    :caption="props.visual.caption"
+                    :tiles="props.visual.tiles"/>
 
-            <ul class="list-group">
-                <li v-for="feature in props.features"
-                    :key="feature"
-                    class="list-group-item d-flex justify-content-between align-items-left border-0"
-                    v-html="utils.parseCustomText(feature)"/>
-            </ul>
-        </div>
+        <ul class="duotail-price-item-features">
+            <li v-for="feature in props.features"
+                :key="feature"
+                v-html="utils.parseCustomText(feature)"/>
+        </ul>
 
-        <div class="card-footer">
-            <p class="price-text" v-html="parsedPrice"/>
-            
-            <!-- Button -->
-            <template v-if="props.buttonType !== 'notification'">
-                <Link :url="props.buttonUrl">
-                    <XLButton :label="props.buttonText"
-                              :class="`mt-6`"/>
-                </Link>
-            </template>
-            <template v-else>
-                <XLButton :label="props.buttonText"
-                          :class="`mt-6`"
-                          @click="triggerNotification"/>
-            </template>
-        </div>
-    </div>
+        <!-- Button -->
+        <Link v-if="props.buttonType !== 'notification'"
+              :url="props.buttonUrl">
+            <XLButton :label="props.buttonText"
+                      :class="buttonClass"/>
+        </Link>
+        <XLButton v-else
+                  :label="props.buttonText"
+                  :class="buttonClass"
+                  @click="triggerNotification"/>
+    </article>
 </template>
 
 <script setup>
-import ImageView from "/src/vue/components/generic/ImageView.vue"
 import {computed} from "vue"
 import {useUtils} from "/src/composables/utils.js"
 import Link from "/src/vue/components/generic/Link.vue"
+import PlanVisual from "/src/vue/components/articles/items/PlanVisual.vue"
 import XLButton from "/src/vue/components/widgets/XLButton.vue"
 
 const utils = useUtils()
 
 const props = defineProps({
     title: String,
-    image: String,
     description: String,
-    demo: String,
+    /** {caption, tiles}, see PlanVisual **/
+    visual: Object,
+    highlight: Boolean,
     features: {
         type: Array,
         default: () => []
@@ -84,6 +72,10 @@ const parsedPrice = computed(() => {
     return utils.parseCustomText(props.price)
 })
 
+const buttonClass = computed(() => {
+    return props.highlight ? 'w-100 px-2' : 'w-100 px-2 btn-outline-dark'
+})
+
 const triggerNotification = () => {
     // Emit up to parent section to show the Notification modal
     emit('notify', { message: props.buttonNotice, level: 'info' })
@@ -93,88 +85,89 @@ const triggerNotification = () => {
 <style lang="scss" scoped>
 @import "/src/scss/_theming.scss";
 
-div.duotail-testimonial-item {
-    @include generate-dynamic-styles-with-hash((
-        xxxl: (min-height: calc(100% - 25px), padding: 15px),
-        md:   (min-height: 30vh)
-    ));
+article.duotail-price-item {
+    display: grid;
+    grid-row: span 6;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    align-items: start;
+    row-gap: 1.1rem;
+    padding: 2rem;
+    border: 1px solid $surface-border;
+    border-radius: $surface-radius;
+    background-color: $white;
 
-    border: 0;
-    background-color: lighten($primary, 47%);
-    border-radius: 20px;
-    user-select: none;
+    @include media-breakpoint-down(lg) {
+        grid-row: auto;
+        grid-template-rows: none;
+    }
+
+    @include media-breakpoint-down(sm) {
+        padding: 1.5rem;
+    }
 }
 
-div.card-header {
-    border: none;
-    padding: 1rem;
-    background-color: transparent;
-    display: flex;
-    align-items: center;
+article.duotail-price-item-highlight {
+    border-color: $primary;
+    box-shadow: 0 0 0 1px $primary;
 }
 
-div.duotail-testimonial-thumbnail {
-    --icon-size:60px;
-    @include media-breakpoint-down(sm) {--icon-size: 50px;}
-
-    height: var(--icon-size);
-    width: var(--icon-size);
-    border:none;
+h3.duotail-price-item-title {
+    margin: 0;
+    font-size: 1.25rem;
 }
 
-h4.duotail-testimonial-title {
-    min-width: 0;
+p.duotail-price-item-price {
+    margin: 0;
+    color: $dark;
+    line-height: 1.2;
+
+    :deep(.fs-1) {
+        font-weight: 700;
+        letter-spacing: -0.03em;
+    }
+
+    :deep(.fs-3), :deep(.fs-6) {
+        font-size: 1rem !important;
+        color: $light-7;
+    }
 }
 
-div.card-footer {
-    @include generate-dynamic-styles-with-hash((
-        xxxl: (padding-top: 1rem),
-        sm:   (padding-top: 0)
-    ));
-
-    border: none;
-    background-color: transparent;
+p.duotail-price-item-description {
+    margin: 0;
+    color: $light-7;
+    line-height: 1.6;
 }
 
-div.card-footer .price-text {
-    padding-left: 1rem;
-}
-
-p.duotail-testimonial-description {
-    margin-bottom: 1rem;
-}
-
-div.duotail-price-demo {
-    --duotail-price-demo-ratio: 5 / 4;
-
-    width: calc(100% + 2rem);
-    max-width: calc(100% + 2rem);
-    aspect-ratio: var(--duotail-price-demo-ratio);
-    margin: -1rem -1rem 1rem;
+ul.duotail-price-item-features {
+    list-style: none;
+    margin: 0;
     padding: 0;
-    border-radius: 0;
-    overflow: hidden;
-    box-sizing: border-box;
-    background-color: rgba(white, 0.55);
-}
+    font-size: 0.95rem;
 
-div.duotail-price-demo :deep(img.image),
-div.duotail-price-demo :deep(div.image-not-found-fallback) {
-    width: 100%;
-    height: 100%;
-    border-radius: 0;
-}
+    li {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.65rem 0;
+        border-bottom: 1px solid $surface-border;
 
-div.duotail-price-demo :deep(img.image) {
-    object-fit: cover;
-    object-position: top center;
-    max-width: 100%;
-    max-height: 100%;
-}
+        &:last-child {
+            border-bottom: 0;
+        }
+    }
 
-@include media-breakpoint-down(sm) {
-    div.duotail-price-demo {
-        margin-bottom: 0.75rem;
+    :deep(b) {
+        font-weight: 400;
+        color: $light-7;
+    }
+
+    :deep(span) {
+        flex-shrink: 0;
+        max-width: 60%;
+        text-align: right;
+        font-weight: 600;
+        color: $dark !important;
     }
 }
 </style>
