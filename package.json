@@ -16,7 +16,6 @@
     "test:run": "vitest run --coverage"
   },
   "dependencies": {
-    "@emailjs/browser": "^5.0.3",
     "@fortawesome/fontawesome-free": "^7.3.1",
     "@popperjs/core": "^2.11.8",
     "bootstrap": "^5.3.9",
