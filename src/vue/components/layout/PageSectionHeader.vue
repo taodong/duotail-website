@@ -1,7 +1,10 @@
 <template>
     <div class="duotail-section-header">
-        <h1 class="duotail-section-header-title" v-html="parsedTitle"/>
-        <h5 class="duotail-section-header-subtitle pt-1" v-html="parsedSubtitle"/>
+        <component :is="props.tag"
+                   class="duotail-section-header-title"
+                   v-html="parsedTitle"/>
+        <p class="duotail-section-header-subtitle"
+           v-html="parsedSubtitle"/>
     </div>
 </template>
 
@@ -14,7 +17,12 @@ const utils = useUtils()
 const props = defineProps({
     title: String,
     subtitle: String,
-    contrast: Boolean
+    contrast: Boolean,
+    /** Use h1 on pages that have no hero **/
+    tag: {
+        type: String,
+        default: "h2"
+    }
 })
 
 const parsedTitle = computed(() => {
@@ -30,24 +38,28 @@ const parsedSubtitle = computed(() => {
 @import "/src/scss/_theming.scss";
 
 div.duotail-section-header {
-    @include generate-dynamic-styles-with-hash((
-        xxxl: (margin-bottom: 4rem),
-        xxl:  (margin-bottom: 3rem),
-        lg:   (margin-bottom: 3rem),
-        md:   (margin-bottom: 2.75rem),
-        sm:   (margin-bottom: 2.5rem),
-    ));
-
+    max-width: 720px;
+    margin: 0 auto 3rem;
     text-align: center;
+
+    @include media-breakpoint-down(md) {
+        margin-bottom: 2rem;
+    }
 }
 
-h1 {
-    text-transform: uppercase;
+.duotail-section-header-title {
+    margin-bottom: 0.75rem;
+    font-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.4rem);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
     color: inherit;
+    text-wrap: balance;
 }
 
-h5 {
-    font-family: $font-family-base;
-    color: $text-muted;
+p.duotail-section-header-subtitle {
+    margin-bottom: 0;
+    font-size: 1.1rem;
+    color: $light-7;
+    text-wrap: balance;
 }
 </style>

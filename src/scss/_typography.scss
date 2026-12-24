@@ -52,11 +52,16 @@ $texts-base-sizes: (
     }
 }
 
+h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.015em;
+}
+
 a {
     text-decoration: none;
-    color: lighten($primary, 10%);
+    color: $primary-text;
     &:hover {
-        color: lighten($primary, 15%);
+        color: darken($primary-text, 8%);
+        text-decoration: underline;
     }
 }
 

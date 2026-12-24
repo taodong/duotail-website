@@ -1,7 +1,7 @@
 <template>
     <div class="duotail-footer-block" :class="className">
         <div class="container-xxl">
-            <div v-if="row" class="row duotail-footer-row">
+            <div v-if="row" class="row gy-5 duotail-footer-row">
                 <slot/>
             </div>
 
@@ -31,14 +31,13 @@ const className = computed(() => {
 div.duotail-footer-block {
     min-height: 40px;
     background-color: $footer-bg-color;
-    padding: 1rem 0;
-    text-align: center;
+    padding: 1.25rem 0;
     &-darken {
         background-color: $footer-bg-highlight-color;
     }
 }
 
 div.duotail-footer-row {
-    padding: 1rem 0;
+    padding: 2.5rem 0;
 }
 </style>

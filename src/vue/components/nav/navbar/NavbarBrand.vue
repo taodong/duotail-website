@@ -6,7 +6,7 @@
 
         <!-- Logo -->
         <img :src="props.logo"
-             alt="duotail-agency-logo"
+             alt=""
              class="img img-fluid duotail-navbar-brand-img"/>
 
         <!-- Label -->
@@ -42,38 +42,38 @@ div.duotail-navbar-brand {
     ));
 
     img.duotail-navbar-brand-img {
-        height: 3rem;
-        width: 3rem;
+        height: 2.4rem;
+        width: 2.4rem;
     }
 
     display: inline-flex;
     align-items: center;
-    text-transform: uppercase;
+    letter-spacing: -0.02em;
     font-family: $headings-font-family;
     font-weight: $headings-font-weight;
     color: $text-normal-contrast;
-    margin-top: 5px;
     transition: font-size 0.3s ease-in-out;
     padding: 5px 0 5px;
 
     @include media-breakpoint-down(lg) {
-        padding-top: 8px;
+        min-height: $navbar-height;
+        padding: 0;
         transition: none;
     }
 
     @media (max-height: 400px) {
         font-size: 1.2rem;
+        min-height: calc($navbar-height - 20px);
     }
 }
 
 img.duotail-navbar-brand-img {
     @include generate-dynamic-styles-with-hash((
-        xxxl: (height: 3.4rem, width: 3.4rem),
-        lg:   (height: 3rem, width: 3rem)
+        xxxl: (height: 2.6rem, width: 2.6rem),
+        lg:   (height: 2.4rem, width: 2.4rem)
     ));
 
     position: relative;
-    top: -0.1rem;
     margin-right: 0.5rem;
     transition: height 0.3s ease-in-out, width 0.3s ease-in-out;
     @include media-breakpoint-down(lg) {
@@ -81,23 +81,23 @@ img.duotail-navbar-brand-img {
     }
 
     @media (max-height: 400px) {
-        height: 2.5rem!important;
-        width: 2.5rem!important;
+        height: 2.2rem!important;
+        width: 2.2rem!important;
     }
 }
 
 div.duotail-navbar-brand-expand {
     font-size: 1.5rem;
     img.duotail-navbar-brand-img {
-        width: 3.4rem;
-        height: 3.4rem;
+        width: 2.6rem;
+        height: 2.6rem;
     }
 
     @include media-breakpoint-down(xl) {
         font-size: 1.45rem;
         img.duotail-navbar-brand-img {
-            width: 3.2rem;
-            height: 3.2rem;
+            width: 2.5rem;
+            height: 2.5rem;
         }
     }
 }

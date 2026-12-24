@@ -2,13 +2,13 @@
     <Navbar :brand-logo="logo"
             :brand-label="label"
             brand-url="#"
-            :link-list="linkList"
+            :active-section="currentSection?.id"
             :expandable="true"/>
 </template>
 
 <script setup>
 import Navbar from "/src/vue/components/nav/navbar/Navbar.vue"
-import {computed, inject, onMounted, onUnmounted, ref, watch} from "vue"
+import {inject, onMounted, onUnmounted, ref, watch} from "vue"
 import {useRoute} from "vue-router"
 import {useLayout} from "/src/composables/layout.js"
 
@@ -19,7 +19,6 @@ const layout = useLayout()
  * @type {{value: SectionInfo[]}}
  */
 const currentPageSections = inject("currentPageSections")
-const currentPageNavLinks = inject("currentPageNavLinks")
 
 const LoaderAnimationStatus = inject("LoaderAnimationStatus")
 const loaderAnimationStatus = inject("loaderAnimationStatus")
@@ -29,43 +28,6 @@ const currentSection = ref(null)
 defineProps({
     logo: String,
     label: String
-})
-
-const linkList = computed(() => {
-    const sections = currentPageSections?.value
-    if(!sections || !sections.length)
-        return []
-
-    var sectionLinkList = sections.map(section => {
-        return {
-            path: section.hash,
-            label: section.name,
-            faIcon: section.faIcon,
-            isActive: currentSection.value?.id === section.id
-        }
-    }).filter(section => section.label && section.path)
-
-    const navLinks = currentPageNavLinks?.value || []
-
-    // Account links (login, register) lead the menu, in this order
-    const leadingIds = ["login", "register"]
-    const toNavItem = link => ({
-        path: link.route,
-        label: link.name,
-        faIcon: link.faIcon,
-        isActive: false
-    })
-
-    const leadingLinkList = leadingIds
-        .map(id => navLinks.find(link => link.id === id))
-        .filter(link => link)
-        .map(toNavItem)
-
-    const otherNavLinkList = navLinks
-        .filter(link => !leadingIds.includes(link.id))
-        .map(toNavItem)
-
-    return [...leadingLinkList, ...sectionLinkList, ...otherNavLinkList]
 })
 
 onMounted(() => {

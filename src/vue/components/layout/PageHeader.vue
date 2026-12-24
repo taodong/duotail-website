@@ -1,43 +1,38 @@
 <template>
     <header :id="id"
             class="duotail-header">
-        <BackgroundPromo :faded="false"/>
-
-        <!-- Content -->
         <div class="container-xxl">
-            <article class="duotail-hero-header">
-                <!-- Logo -->
-                <ImageView :src="logoUrl"
-                           :spinner-enabled="true"
-                           :alt="title"
-                           class="duotail-hero-header-logo"/>
+            <div class="duotail-hero">
+                <div class="duotail-hero-content">
+                    <h1 class="duotail-hero-title"
+                        v-html="parsedTitle"/>
+                    <p class="duotail-hero-subtitle"
+                       v-html="parsedSubtitle"/>
 
-                <!-- Texts -->
-                <h2 class="heading"
-                    v-html="parsedTitle"/>
-                <h4 class="subheading"
-                    v-html="parsedSubtitle"/>
-
-                <!-- Button -->
-                <div v-if="showButton && Array.isArray(buttons) && buttons.length"
-                     class="duotail-hero-header-buttons">
-                    <Link v-for="(button, idx) in buttons"
-                          :key="`${button.label}-${idx}`"
-                          :url="button.url"
-                          @click="emit('click', $event)">
-                        <XLButton :label="button.label"
-                                  :icon="button.icon"
-                                  :class="['mt-4', idx > 0 && 'btn-light']"/>
-                    </Link>
+                    <!-- Buttons -->
+                    <div v-if="showButton && Array.isArray(buttons) && buttons.length"
+                         class="duotail-hero-buttons">
+                        <Link v-for="(button, idx) in buttons"
+                              :key="`${button.label}-${idx}`"
+                              :url="button.url"
+                              @click="emit('click', $event)">
+                            <XLButton :label="button.label"
+                                      :icon="button.icon"
+                                      :class="idx > 0 ? 'btn-outline-light' : ''"/>
+                        </Link>
+                    </div>
                 </div>
-            </article>
+
+                <!-- Illustration -->
+                <div class="duotail-hero-aside">
+                    <slot/>
+                </div>
+            </div>
         </div>
     </header>
 </template>
 
 <script setup>
-import BackgroundPromo from "/src/vue/components/layout/BackgroundPromo.vue"
-import ImageView from "/src/vue/components/generic/ImageView.vue"
 import {useUtils} from "/src/composables/utils.js"
 import {computed} from "vue"
 import Link from "/src/vue/components/generic/Link.vue"
@@ -49,7 +44,6 @@ const props = defineProps({
     id: String,
     title: String,
     subtitle: String,
-    logoUrl: String,
     showButton: Boolean,
     buttons: Array
 })
@@ -69,72 +63,46 @@ const parsedSubtitle = computed(() => {
 @import "/src/scss/_theming.scss";
 
 header.duotail-header {
-    --height: clamp(650px, 100vh, 1050px);
-    --content-margin-top: 80px;
-    --max-logo-proportion:45vw;
-    --max-logo-height:50vh;
-    @include media-breakpoint-down(xl) {--max-logo-height: 35vh;}
-    @include media-breakpoint-down(lg) {--max-logo-height: 30vh; }
-    @include media-breakpoint-down(md) {--content-margin-top: 65px;}
+    background-color: $dark;
+    padding: calc(#{$navbar-height} + 5.5rem) 0 6rem;
 
-    --content-height: calc(var(--height) - var(--content-margin-top));
-    --logo-proportion: clamp(190px, 45vw, min(37.5vh, 35vw, 350px));
-
-    position: relative;
-    height: var(--height);
-
-    div.container-xxl {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        height: var(--height);
-        padding-left: 1rem;
-        padding-right: 1rem;
-        padding-bottom: 2rem;
+    @include media-breakpoint-down(lg) {
+        padding: calc(#{$navbar-height} + 3rem) 0 3.5rem;
     }
+}
 
-    article.duotail-hero-header {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-direction: column;
-        padding-top:var(--content-margin-top);
+div.duotail-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 4rem;
+
+    @include media-breakpoint-down(lg) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.5rem;
     }
+}
 
-    div.duotail-hero-header-logo {
-        height: var(--logo-proportion);
-        width: var(--logo-proportion);
-    }
+h1.duotail-hero-title {
+    margin-bottom: 1.25rem;
+    color: $white;
+    font-size: clamp(2rem, 1rem + 3.2vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
 
-    h2.heading {
-        color:$white;
-        text-transform: uppercase;
-        font-weight: 500;
-        font-size: clamp(12px, 2.5vw, 32px);
-        padding: calc(var(--logo-proportion)/8) 0 calc(var(--logo-proportion)/180);
-        white-space: nowrap;
-        @include media-breakpoint-down(sm) {
-            white-space: normal;
-            font-size: clamp(22px, 6vw, 32px);
-        }
-    }
+p.duotail-hero-subtitle {
+    max-width: 34rem;
+    margin-bottom: 2rem;
+    color: $light-4;
+    font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+    line-height: 1.6;
+}
 
-    h4.subheading {
-        font-family: $font-family-base;
-        color: $light-5;
-
-        font-size: clamp(16px, calc(var(--logo-proportion)/14), 100px);
-        padding: calc(var(--logo-proportion)/20) 0;
-        line-height: 24px;
-        text-align: center;
-    }
-
-    div.duotail-hero-header-buttons {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.75rem;
-        justify-content: center;
-    }
+div.duotail-hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
 }
 </style>

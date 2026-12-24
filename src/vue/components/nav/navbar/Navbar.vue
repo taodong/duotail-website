@@ -8,11 +8,15 @@
                              :expand="shouldExpand"/>
             </Link>
 
-            <NavbarLinks :items="props.linkList"
+            <NavbarLinks id="duotail-navbar-menu"
+                         :menu="navigation.menu"
+                         :actions="navigation.actions"
+                         :active-section="props.activeSection"
                          :collapsed="isCollapsed"
                          @link-clicked="_onLinkClicked"/>
 
             <NavbarToggleButton :collapsed="isCollapsed"
+                                aria-controls="duotail-navbar-menu"
                                 @click="_onToggleClicked"/>
         </div>
     </nav>
@@ -25,6 +29,7 @@ import NavbarBrand from "/src/vue/components/nav/navbar/NavbarBrand.vue"
 import NavbarLinks from "/src/vue/components/nav/navbar/NavbarLinks.vue"
 import NavbarToggleButton from "/src/vue/components/nav/navbar/NavbarToggleButton.vue"
 import {useRoute} from "vue-router"
+import navigation from "/src/data/navigation.json"
 import {useUtils} from "/src/composables/utils.js"
 
 const route = useRoute()
@@ -34,7 +39,7 @@ const props = defineProps({
     brandLogo: String,
     brandLabel: String,
     brandUrl: String,
-    linkList: Array,
+    activeSection: String,
     expandable: Boolean
 })
 
@@ -93,7 +98,7 @@ nav.duotail-navbar {
 
 nav.duotail-navbar-expanded {
     @include media-breakpoint-up(lg) {
-        background-color: rgba(black, 0.01);
+        background-color: transparent;
         padding: 15px 0;
     }
     @include media-breakpoint-up(xl) {

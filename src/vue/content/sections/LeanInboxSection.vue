@@ -1,6 +1,6 @@
 <template>
     <PageSection :id="props.id">
-        <PageSectionHeader title="One inbox. *Never out of control.*"
+        <PageSectionHeader title="One inbox. Never out of control."
                            subtitle="You don't need seven Gmail accounts. You need one inbox that only gets the mail you want."/>
 
         <PageSectionContent>
@@ -13,7 +13,8 @@
                                            :detail="toRows(data.without.items, 'fa-solid fa-xmark duotail-lean-inbox-x')"/>
                     </div>
                     <div class="col">
-                        <ItemSystemFeature :title="data.with.title"
+                        <ItemSystemFeature class="duotail-lean-inbox-with"
+                                           :title="data.with.title"
                                            :icon="data.with.icon"
                                            :detail="toRows(data.with.items, 'fa-solid fa-check text-primary')"/>
                     </div>
@@ -46,13 +47,12 @@ const toRows = (items, iconClass) => items
 <style lang="scss" scoped>
 @import "/src/scss/_theming.scss";
 
+.duotail-lean-inbox-with {
+    border-color: $primary !important;
+    box-shadow: 0 0 0 1px $primary;
+}
+
 .duotail-lean-inbox-without {
-    background: $background-color;
-
-    &::before {
-        background: $light-5 !important;
-    }
-
     :deep(.duotail-system-feature-card-icon) {
         background-color: rgba($dark, 0.06);
         color: $light-7;
@@ -64,7 +64,7 @@ const toRows = (items, iconClass) => items
 }
 
 p.duotail-lean-inbox-closing {
-    font-style: italic;
-    color: $light-7;
+    font-weight: 500;
+    color: $dark;
 }
 </style>

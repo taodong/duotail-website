@@ -1,42 +1,29 @@
 <template>
-    <div class="duotail-item-faq-question">
-        <!-- Question Icon -->
-        <div v-if="props.icon !== 'none'" class="flex-shrink-0">
-            <i :class="['fa', props.icon, 'text-primary', 'question-icon', 'eq-h4']"/>
-        </div>
+    <details class="duotail-item-faq-question"
+             :open="props.open">
+        <summary>
+            <h3 class="duotail-item-faq-question-title"
+                v-html="parsedQuestion"/>
+            <i class="fa-solid fa-chevron-down"
+               aria-hidden="true"/>
+        </summary>
 
-        <!-- Question Content -->
-        <div class="duotail-item-faq-question-content">
-            <div class="duotail-item-faq-question-header">
-                <h5 class="duotail-item-faq-question-title lead-2"
-                    v-html="parsedQuestion"/>
-                <HtmlAnchor v-if="props.anchor" :anchor="props.anchor" customStyle="color: red"/>          
-            </div>
-
-            <p class="duotail-item-faq-question-answer text-4 text-light-7"
-               v-html="parsedAnswer"/>
-        </div>
-    </div>
+        <p class="duotail-item-faq-question-answer"
+           v-html="parsedAnswer"/>
+    </details>
 </template>
 
 <script setup>
 import {computed} from "vue"
 import {useUtils} from "/src/composables/utils.js"
-import HtmlAnchor from "/src/vue/components/widgets/HtmlAnchor.vue"
 
 const utils = useUtils()
 
 const props = defineProps({
     question: String,
     answer: String,
-    anchor: {
-        type: String,
-        default: null
-    },
-    icon: {
-        type: String,
-        default: "fa-question-circle"
-    }
+    /** Whether the answer is shown at first **/
+    open: Boolean
 })
 
 const parsedQuestion = computed(() => {
@@ -51,25 +38,53 @@ const parsedAnswer = computed(() => {
 <style lang="scss" scoped>
 @import "/src/scss/_theming.scss";
 
-div.duotail-item-faq-question {
-    display: flex;
+details.duotail-item-faq-question {
+    border-bottom: 1px solid $surface-border;
+
+    &[open] summary i {
+        transform: rotate(180deg);
+    }
 }
 
-div.duotail-item-faq-question-header {
+summary {
     display: flex;
     align-items: center;
-    gap: 1px; /* Adjust spacing between h5 and HtmlAnchor */
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.15rem 0;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+        display: none;
+    }
+
+    i {
+        color: $primary;
+        font-size: 0.85rem;
+        transition: transform 0.2s;
+    }
+
+    &:hover h3 {
+        color: $primary-text;
+    }
+}
+
+h3.duotail-item-faq-question-title {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.4;
 }
 
 p.duotail-item-faq-question-answer {
-    text-align: justify;
-}
+    margin: 0;
+    padding: 0 2.5rem 1.4rem 0;
+    color: $light-7;
+    line-height: 1.7;
 
-div.duotail-item-faq-question-content {
-    margin-top: -2px;
-    margin-left: 10px;
     @include media-breakpoint-down(sm) {
-        margin-top: -1px;
+        padding-right: 0;
     }
 }
 </style>

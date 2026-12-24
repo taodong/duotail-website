@@ -1,0 +1,32 @@
+{
+    "menu": [
+        {
+            "id": "product",
+            "label": "Product",
+            "children": [
+                { "label": "One inbox", "section": "lean" },
+                { "label": "How it works", "section": "how" },
+                { "label": "Why Duotail", "section": "benefits" }
+            ]
+        },
+        {
+            "id": "pricing",
+            "label": "Pricing",
+            "section": "price"
+        },
+        {
+            "id": "resources",
+            "label": "Resources",
+            "children": [
+                { "label": "Documentation", "url": "https://docs.duotail.com" },
+                { "label": "Q&A", "section": "faq" },
+                { "label": "About the founder", "section": "founder" },
+                { "label": "Waterwheel", "url": "https://waterwheel.duotail.com" }
+            ]
+        }
+    ],
+    "actions": [
+        { "label": "Log in", "url": "https://my.duotail.com" },
+        { "label": "Get started", "url": "https://my.duotail.com/register", "primary": true }
+    ]
+}

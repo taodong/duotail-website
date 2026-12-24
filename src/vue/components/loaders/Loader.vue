@@ -295,7 +295,7 @@ div.duotail-loader-progress-display {
     p {
         color: $text-normal-contrast;
         margin-bottom: 5px;
-        font-family: 'Lato', sans-serif;
+        font-family: $font-family-base;
     }
 
     .duotail-loader-progress-bar {

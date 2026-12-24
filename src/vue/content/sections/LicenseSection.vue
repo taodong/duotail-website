@@ -4,7 +4,8 @@
                  :id="props.id">
         <Breadcrumbs/>
 
-        <PageSectionHeader title="*Terms* of Service"
+        <PageSectionHeader tag="h1"
+                           title="Terms of Service"
                            subtitle="Terms and Conditions — Last revised on September 21, 2026"/>
 
         <PageSectionContent>
@@ -586,7 +587,6 @@ article.duotail-terms-document {
 
     p {
         color: $light-7;
-        text-align: justify;
         margin-bottom: 1rem;
     }
 }

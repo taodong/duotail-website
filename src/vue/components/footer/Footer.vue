@@ -12,5 +12,14 @@
 
 .duotail-footer {
     background-color: $footer-bg-color;
+
+    // Links sit on a dark background here
+    :is(p, .duotail-footer-legal) a {
+        color: $light-3;
+
+        &:hover {
+            color: $white;
+        }
+    }
 }
 </style>

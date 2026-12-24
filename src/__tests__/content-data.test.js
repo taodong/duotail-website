@@ -5,11 +5,12 @@ import priceData from '../data/price.json'
 import faqData from '../data/faq.json'
 import leanInboxData from '../data/lean-inbox.json'
 import founderData from '../data/founder.json'
+import navigationData from '../data/navigation.json'
 
 const nonBlank = (value) => typeof value === 'string' && value.trim().length > 0
 
 describe('home page content data', () => {
-  it('has 5 benefit cards, matching the bento grid slots', () => {
+  it('has 5 benefit cards, matching the 3 + 2 grid', () => {
     expect(featureData.features).toHaveLength(5)
     for (const f of featureData.features) {
       expect(nonBlank(f.title)).toBe(true)
@@ -38,6 +39,41 @@ describe('home page content data', () => {
       if (p.button.type === 'url') expect(p.button.link).toMatch(/^https:\/\//)
       else expect(nonBlank(p.button.notice)).toBe(true)
     }
+  })
+
+  it('says that web and app prices differ', () => {
+    expect(priceData.note).toMatch(/web/)
+    expect(priceData.note).toMatch(/iPhone and Android apps/)
+  })
+
+  it('draws the same inbox counts as the plan lists', () => {
+    const listed = (plan, label) => {
+      const feature = plan.features.find(f => f.includes(`<b>${label}:</b>`))
+      return feature ? Number(feature.match(/\*(\d+)\*/)[1]) : 0
+    }
+    const drawn = (plan, type) => plan.visual.tiles
+      .filter(t => t.type === type)
+      .reduce((sum, t) => sum + t.count, 0)
+
+    for (const p of priceData.prices) {
+      expect(nonBlank(p.visual.caption)).toBe(true)
+      expect(drawn(p, 'identity')).toBe(listed(p, 'Identity Inboxes'))
+      expect(drawn(p, 'alias')).toBe(listed(p, 'Alias Inboxes'))
+    }
+    const addons = priceData.prices.find(p => p.title === 'Add-ons')
+    expect(drawn(addons, 'addon')).toBe(addons.features.length)
+  })
+
+  it('keeps every destination in the menu', () => {
+    const items = navigationData.menu.flatMap(entry => entry.children ?? [entry])
+    expect(items.map(i => i.section).filter(Boolean).sort())
+      .toEqual(['benefits', 'faq', 'founder', 'how', 'lean', 'price'])
+    expect([...items, ...navigationData.actions].map(i => i.url).filter(Boolean).sort()).toEqual([
+      'https://docs.duotail.com',
+      'https://my.duotail.com',
+      'https://my.duotail.com/register',
+      'https://waterwheel.duotail.com'
+    ])
   })
 
   it('has matching without/with rows in the one-inbox comparison', () => {

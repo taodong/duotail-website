@@ -3,7 +3,7 @@
     <PageSection variant="default"
                  :id="props.id">
         <!-- Title -->
-        <PageSectionHeader title="Questions and *Answers*"
+        <PageSectionHeader title="Questions and answers"
                            subtitle="How our product is tailored for your needs"/>
 
         <!-- Content -->
@@ -11,8 +11,9 @@
             <ArticleFaq>
                 <ItemFaqQuestion v-for="(faq, index) in faqs" 
                                  :key="index" 
-                                 :question="faq.question" 
-                                 :answer="faq.answer" />
+                                 :question="faq.question"
+                                 :answer="faq.answer"
+                                 :open="index === 0"/>
             </ArticleFaq>
         </PageSectionContent>
     </PageSection>
