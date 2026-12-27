@@ -1,8 +1,8 @@
 <template>
     <!-- Heading Section -->
     <PageHeader :id="props.id"
-                title="One email address.<br>For life."
-                subtitle="Hand out your address anywhere. Only the senders *you allow* reach your inbox.<br>Keep using Gmail, Outlook or any inbox you already have."
+                title="A purpose for every address.<br>Sense for your inbox."
+                subtitle="Give every sign-up its own address. Only the senders *you allow* reach your inbox.<br>Keep using Gmail, Outlook or any inbox you already have."
                 :show-button="true"
                 :buttons="[
                     { label: 'Get started free', icon: 'fa-solid fa-arrow-right', url: 'https://my.duotail.com/register' },
