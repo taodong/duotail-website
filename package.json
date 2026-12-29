@@ -10,7 +10,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "ghdeploy": "vite build && cd dist && cp index.html 404.html",
+    "ghdeploy": "vite build && cd dist && cp index.html 404.html && cp index.html terms-of-service.html",
     "test": "vitest",
     "test:watch": "vitest --watch",
     "test:run": "vitest run --coverage"
