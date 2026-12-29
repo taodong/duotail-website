@@ -6,14 +6,16 @@
 
         <PageSectionHeader tag="h1"
                            title="Terms of Service"
-                           subtitle="Terms and Conditions — Last revised on September 21, 2026"/>
+                           subtitle="Terms and Conditions — Last revised on December 29, 2026"/>
 
         <PageSectionContent>
             <article class="duotail-terms-document">
                 <p>
                     The website located at www.duotail.com, together with any subdomains thereof (including
-                    without limitation my.duotail.com) and any successor or related sites (collectively, the
-                    "Site") is a copyrighted work belonging to Duotail, Inc. ("Company", "us", "our", and "we").
+                    without limitation my.duotail.com), any successor or related sites, and any mobile
+                    applications that Company makes available for iOS, Android, or other mobile platforms,
+                    including any updates to them (the "Apps") (collectively, the "Site") is a copyrighted work
+                    belonging to Duotail, Inc. ("Company", "us", "our", and "we").
                     Certain features of the Site may be subject to additional guidelines, terms, or rules, which
                     will be posted on the Site in connection with such features. All such additional terms,
                     guidelines, and rules are incorporated by reference into these Terms.
@@ -66,7 +68,9 @@
                 <p>
                     <strong>2.1 License.</strong> Subject to these Terms, Company grants you a non-transferable,
                     non-exclusive, revocable, limited license to use and access the Site solely for your own
-                    personal, noncommercial use.
+                    personal, noncommercial use. This license includes the right to download, install, and use
+                    the Apps on mobile devices that you own or control, subject to the rules of the app store
+                    from which you obtained them.
                 </p>
                 <p>
                     <strong>2.2 Certain Restrictions.</strong> The rights granted to you in these Terms are
@@ -109,6 +113,16 @@
                     information in any manner it deems appropriate. Company will treat any Feedback you provide
                     to Company as non-confidential and non-proprietary. You agree that you will not submit to
                     Company any information or ideas that you consider to be confidential or proprietary.
+                </p>
+                <p>
+                    <strong>2.7 App Stores.</strong> These Terms are between you and Company, not Apple, Google,
+                    or any other app store provider. App store providers are not responsible for the Apps or
+                    their content, or for providing support or maintenance for them. Your use of the Apps must
+                    also comply with the applicable app store's terms. If you obtained an App from Apple's App
+                    Store, your license to that App is also governed by Apple's Licensed Application End User
+                    License Agreement (the "Standard EULA"). If these Terms conflict with the Standard EULA
+                    regarding your license to that App, the Standard EULA controls; these Terms otherwise govern
+                    your Account and your use of the Site.
                 </p>
 
                 <h4>3. Indemnification</h4>
@@ -209,7 +223,7 @@
                     access and use the Site will terminate immediately. Company will not have any liability
                     whatsoever to you for any termination of your rights under these Terms, including for
                     termination of your Account. Even after your rights under these Terms are terminated, the
-                    following provisions of these Terms will remain in effect: Sections 2.2 through 2.6 and
+                    following provisions of these Terms will remain in effect: Sections 2.2 through 2.7 and
                     Sections 3 through 8.
                 </p>
 
