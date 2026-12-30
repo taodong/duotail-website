@@ -6,7 +6,7 @@
 
         <PageSectionHeader tag="h1"
                            title="Terms of Service"
-                           subtitle="Terms and Conditions — Last revised on December 29, 2026"/>
+                           subtitle="Terms and Conditions — Last revised on December 30, 2026"/>
 
         <PageSectionContent>
             <article class="duotail-terms-document">
@@ -26,8 +26,8 @@
                     BEHALF OF YOURSELF OR THE ENTITY THAT YOU REPRESENT), AND YOU REPRESENT AND WARRANT THAT YOU
                     HAVE THE RIGHT, AUTHORITY, AND CAPACITY TO ENTER INTO THESE TERMS (ON BEHALF OF YOURSELF OR
                     THE ENTITY THAT YOU REPRESENT). YOU MAY NOT ACCESS OR USE THE SITE OR ACCEPT THE TERMS IF YOU
-                    ARE NOT AT LEAST 18 YEARS OLD. IF YOU DO NOT AGREE WITH ALL OF THE PROVISIONS OF THESE TERMS,
-                    DO NOT ACCESS AND/OR USE THE SITE.
+                    DO NOT MEET THE AGE REQUIREMENTS IN SECTION 1.1. IF YOU DO NOT AGREE WITH ALL OF
+                    THE PROVISIONS OF THESE TERMS, DO NOT ACCESS AND/OR USE THE SITE.
                 </p>
                 <p>
                     PLEASE BE AWARE THAT SECTION 8.2 CONTAINS PROVISIONS GOVERNING HOW TO RESOLVE DISPUTES BETWEEN
@@ -47,7 +47,18 @@
 
                 <h4>1. Accounts</h4>
                 <p>
-                    <strong>1.1 Account Creation.</strong> In order to use certain features of the Site, you must
+                    <strong>1.1 Age Requirements.</strong> You must be at least 13 years old, or any older
+                    minimum age required in your country, to use the Site. If you are under 18, or under the age
+                    of majority where you live, you must have your parent or legal guardian's permission to use
+                    the Site and create an Account. Please have your parent or legal guardian read these Terms
+                    with you.
+                </p>
+                <p>
+                    If you are a parent or legal guardian and you allow your child to use the Site, these Terms
+                    apply to you, and you are responsible for your child's activity on the Site.
+                </p>
+                <p>
+                    <strong>1.2 Account Creation.</strong> In order to use certain features of the Site, you must
                     register for an account ("Account") and provide certain information about yourself as
                     prompted by the account registration form. You represent and warrant that: (a) all required
                     registration information you submit is truthful and accurate; (b) you will maintain the
@@ -56,7 +67,7 @@
                     accordance with Section 7.
                 </p>
                 <p>
-                    <strong>1.2 Account Responsibilities.</strong> You are responsible for maintaining the
+                    <strong>1.3 Account Responsibilities.</strong> You are responsible for maintaining the
                     confidentiality of your Account login information and are fully responsible for all
                     activities that occur under your Account. You agree to immediately notify Company of any
                     unauthorized use, or suspected unauthorized use of your Account or any other breach of
