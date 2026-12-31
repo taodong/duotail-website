@@ -6,7 +6,8 @@
             "children": [
                 { "label": "One inbox", "section": "lean" },
                 { "label": "How it works", "section": "how" },
-                { "label": "Why Duotail", "section": "benefits" }
+                { "label": "Why Duotail", "section": "benefits" },
+                { "label": "Android app", "url": "https://play.google.com/store/apps/details?id=com.duotail.mail" }
             ]
         },
         {

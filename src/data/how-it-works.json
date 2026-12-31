@@ -20,5 +20,12 @@
         "icon": "fa-solid fa-ear-listen",
         "title": "Expecting an email from someone new? Let us know first.",
         "detail": "Most email services take in whatever arrives and leave the sorting to you. Duotail only listens when you ask. Before you sign up somewhere new with an address you already use, click <b>Allow Incoming Emails</b>, then choose the address and how long to wait. The next new sender gets in and is remembered, then the door closes by itself. It takes a few clicks, and it's the one step we can't take for you, because only you know who you're expecting."
+    },
+    "app": {
+        "title": "Manage your addresses from your phone",
+        "detail": "Create addresses, choose who can email you, and let an expected sender through. You keep reading email in the app you already use.",
+        "url": "https://play.google.com/store/apps/details?id=com.duotail.mail",
+        "button": "Get it on Google Play",
+        "qrCaption": "Scan to download"
     }
 }

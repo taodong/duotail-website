@@ -30,6 +30,16 @@ describe('home page content data', () => {
     expect(howItWorksData.callout.detail).toContain('Allow Incoming Emails')
   })
 
+  it('links the Android app card and the menu to the same store listing', () => {
+    const { app } = howItWorksData
+    for (const text of [app.title, app.detail, app.button, app.qrCaption]) {
+      expect(nonBlank(text)).toBe(true)
+    }
+    expect(app.url).toBe('https://play.google.com/store/apps/details?id=com.duotail.mail')
+    const product = navigationData.menu.find(entry => entry.id === 'product')
+    expect(product.children.find(i => i.label === 'Android app').url).toBe(app.url)
+  })
+
   it('has Free, Basic and Add-ons price plans with valid buttons', () => {
     expect(priceData.prices.map(p => p.title)).toEqual(['Free', 'Basic', 'Add-ons'])
     for (const p of priceData.prices) {
@@ -72,6 +82,7 @@ describe('home page content data', () => {
       'https://docs.duotail.com',
       'https://my.duotail.com',
       'https://my.duotail.com/register',
+      'https://play.google.com/store/apps/details?id=com.duotail.mail',
       'https://waterwheel.duotail.com'
     ])
   })
