@@ -10,6 +10,10 @@
                 ]"
                 @click="_onHeaderClick">
         <HeroIllustration/>
+
+        <template #below-buttons>
+            <HeroAppDownload/>
+        </template>
     </PageHeader>
 
     <NotificationPopup :notification="notification"
@@ -20,6 +24,7 @@
 import { ref } from "vue"
 import PageHeader from "/src/vue/components/layout/PageHeader.vue"
 import HeroIllustration from "/src/vue/components/layout/HeroIllustration.vue"
+import HeroAppDownload from "/src/vue/components/layout/HeroAppDownload.vue"
 import NotificationPopup from "/src/vue/components/widgets/NotificationPopup.vue"
 
 const props = defineProps({
