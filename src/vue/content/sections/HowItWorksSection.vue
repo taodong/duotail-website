@@ -26,30 +26,6 @@
                         <p class="mb-0" v-html="callout.detail"/>
                     </div>
                 </div>
-
-                <div class="duotail-how-it-works-app">
-                    <div>
-                        <h3 class="duotail-how-it-works-app-title">{{ app.title }}</h3>
-                        <p class="duotail-how-it-works-app-detail">{{ app.detail }}</p>
-                        <a class="duotail-how-it-works-app-button btn btn-outline-dark"
-                           :href="app.url"
-                           target="_blank"
-                           rel="noopener">
-                            <i class="fa-brands fa-google-play me-2"
-                               aria-hidden="true"/>{{ app.button }}
-                        </a>
-                    </div>
-
-                    <!-- Hidden on phones, where the button does the same job -->
-                    <figure class="duotail-how-it-works-app-qr">
-                        <img :src="androidQrCode"
-                             alt="QR code for Duotail Mail on Google Play"
-                             width="160"
-                             height="160"
-                             loading="lazy"/>
-                        <figcaption>{{ app.qrCaption }}</figcaption>
-                    </figure>
-                </div>
             </article>
         </PageSectionContent>
     </PageSection>
@@ -61,7 +37,6 @@ import PageSectionHeader from "/src/vue/components/layout/PageSectionHeader.vue"
 import PageSectionContent from "/src/vue/components/layout/PageSectionContent.vue"
 import ItemSystemFeature from "/src/vue/components/articles/items/ItemSystemFeature.vue"
 import howItWorksData from "/src/data/how-it-works.json"
-import androidQrCode from "/src/assets/mail-android-qr.png"
 
 const props = defineProps({
     id: String
@@ -73,7 +48,6 @@ const steps = (howItWorksData.steps ?? []).map(step => {
     return {...step, badge, title}
 })
 const callout = howItWorksData.callout
-const app = howItWorksData.app
 </script>
 
 <style lang="scss" scoped>
@@ -108,49 +82,6 @@ div.duotail-how-it-works-callout p {
 
     &:not(.duotail-how-it-works-callout-title) {
         color: $light-7;
-    }
-}
-
-div.duotail-how-it-works-app {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2.5rem;
-    max-width: 860px;
-    margin: 1.5rem auto 0;
-    padding: 1.5rem 1.75rem;
-    border: 1px solid $surface-border;
-    border-radius: $surface-radius;
-    background-color: $white;
-}
-
-h3.duotail-how-it-works-app-title {
-    margin-bottom: 0.6rem;
-    font-size: 1.2rem;
-    line-height: 1.3;
-}
-
-p.duotail-how-it-works-app-detail {
-    margin-bottom: 1.25rem;
-    color: $light-7;
-    line-height: 1.65;
-}
-
-a.duotail-how-it-works-app-button {
-    padding: 0.75rem 1.5rem;
-    border-radius: $control-radius;
-    font-weight: 600;
-}
-
-figure.duotail-how-it-works-app-qr {
-    flex-shrink: 0;
-    margin: 0;
-    text-align: center;
-    font-size: 0.9rem;
-    color: $light-7;
-
-    @include media-breakpoint-down(md) {
-        display: none;
     }
 }
 </style>

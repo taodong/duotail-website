@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import featureData from '../data/feature.json'
 import howItWorksData from '../data/how-it-works.json'
+import androidAppData from '../data/android-app.json'
 import priceData from '../data/price.json'
 import faqData from '../data/faq.json'
 import leanInboxData from '../data/lean-inbox.json'
@@ -30,14 +31,13 @@ describe('home page content data', () => {
     expect(howItWorksData.callout.detail).toContain('Allow Incoming Emails')
   })
 
-  it('links the Android app card and the menu to the same store listing', () => {
-    const { app } = howItWorksData
-    for (const text of [app.title, app.detail, app.button, app.qrCaption]) {
+  it('links the Android app in the hero and the menu to the same store listing', () => {
+    for (const text of [androidAppData.title, androidAppData.detail, androidAppData.link]) {
       expect(nonBlank(text)).toBe(true)
     }
-    expect(app.url).toBe('https://play.google.com/store/apps/details?id=com.duotail.mail')
+    expect(androidAppData.url).toBe('https://play.google.com/store/apps/details?id=com.duotail.mail')
     const product = navigationData.menu.find(entry => entry.id === 'product')
-    expect(product.children.find(i => i.label === 'Android app').url).toBe(app.url)
+    expect(product.children.find(i => i.label === 'Android app').url).toBe(androidAppData.url)
   })
 
   it('has Free, Basic and Add-ons price plans with valid buttons', () => {

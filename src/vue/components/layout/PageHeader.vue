@@ -21,6 +21,8 @@
                                       :class="idx > 0 ? 'btn-outline-light' : ''"/>
                         </Link>
                     </div>
+
+                    <slot name="below-buttons"/>
                 </div>
 
                 <!-- Illustration -->
